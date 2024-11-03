@@ -51,3 +51,69 @@ Details about implementation:
 * 2 commands are used: `httpRequest` + `print`.
 * we are playing with `inputs`, `asserts` and `outputs`.
 * as runtime evaluator, we are using Java compiler.
+
+## Simple workflow for integrating external library
+
+This workflow will integrate [JsonPath](https://github.com/json-path/JsonPath) library to extend Java command functionality.
+The library is loaded as an external JAR when application is starting, during bootstrap phase.
+
+For being able to run this workflow, please load the following external JARs:
+```yml
+my-workflows:
+  config:
+    loader:
+      jars:
+        - accessors-smart-2.5.0.jar
+        - json-smart-2.5.0.jar
+        - json-path-2.9.0.jar
+```
+
+Once this is done and application is restarted, please run the workflow:
+```json
+{
+  "commands": [
+    {
+      "name": "Parse JSON using JsonPath library",
+      "@type": "java",
+      "inputs": [
+        {
+          "name": "java.scriptLines",
+          "value": [
+            "import com.jayway.jsonpath.JsonPath;",
+            "import org.myworkflows.domain.WorkflowRunCache;",
+            "public class DynamicClass {",
+            "  public Object run(WorkflowRunCache cache) {",
+            "    return JsonPath.parse(\"[{'a':1,'b':2}]\").read(\"$[0]['b']\");",
+            "  }",
+            "}"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "test",
+          "value": "output",
+          "@type": "java"
+        }
+      ]
+    },
+    {
+      "@type": "print",
+      "name": "Print test value",
+      "inputs": [
+        {
+          "name": "print.keys",
+          "value": [
+            "test"
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Details about implementation:
+* 2 commands are used: `java` + `print`.
+* we are playing with `inputs` and `outputs`.
+* as runtime evaluator, we are using Java compiler.
