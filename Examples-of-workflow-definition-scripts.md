@@ -117,3 +117,58 @@ Details about implementation:
 * 2 commands are used: `java` + `print`.
 * we are playing with `inputs` and `outputs`.
 * as runtime evaluator, we are using Java compiler.
+
+## Simple loop command with sleep inside
+
+This workflow defines a list of 3 integers = `List.of(1000, 2000, 3000)` and submits this list to a `loop` command which will iterate over each element and will call a `sleep` command which will sleep exactly the time provided (in millis). Workflow total run time will be around 6 seconds.
+
+The workflows show an interesting approach when output is present inside the subcommand, since the type of this variable is a Map.
+
+```json
+{
+  "commands" : [ {
+    "@type" : "nothing",
+    "name" : "Inject a list with 3 int values",
+    "inputs" : [ {
+      "name" : "items",
+      "value" : [ 1000, 2000, 3000 ]
+    } ]
+  }, {
+    "@type" : "loop",
+    "name" : "Loop over the items and sleep accordingly",
+    "inputs" : [ {
+      "name" : "loop.items",
+      "value" : [ 1000, 2000, 3000 ]
+    }, {
+      "name" : "loop.backoffPeriod",
+      "value" : 1000
+    } ],
+    "subcommands" : [ {
+      "@type" : "sleep",
+      "name" : "Sleep a while",
+      "inputs" : [ {
+        "name" : "sleep.time",
+        "value" : "$(loop.item)",
+        "@type" : "groovy"
+      } ],
+      "outputs" : [ {
+        "name" : "executionTime",
+        "value" : "output",
+        "@type" : "groovy"
+      } ]
+    } ]
+  }, {
+    "@type" : "print",
+    "name" : "Print executionTime",
+    "inputs" : [ {
+      "name" : "print.keys",
+      "value" : [ "executionTime" ]
+    } ]
+  } ]
+}
+```
+
+Details about implementation:
+* 4 different commands are used: `nothing` + `loop` (with subcommand `sleep`) + `print`.
+* we are playing with cache access pattern feature to access current loop item from workflow local cache: `$(loop.item)`
+* this time, Groovy is used as runtime evaluator.
