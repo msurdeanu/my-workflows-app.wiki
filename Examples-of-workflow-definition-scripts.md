@@ -45,7 +45,8 @@ This workflow will perform a GET request to URL: `https://aventurata.ro/wp-json/
       ]
     }
   ]
-}```
+}
+```
 
 Details about implementation:
 * 2 commands are used: `httpRequest` + `print`.
