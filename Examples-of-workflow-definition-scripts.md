@@ -172,3 +172,27 @@ Details about implementation:
 * 4 different commands are used: `nothing` + `loop` (with subcommand `sleep`) + `print`.
 * we are playing with cache access pattern feature to access current loop item from workflow local cache: `$(loop.item)`
 * this time, Groovy is used as runtime evaluator.
+
+## Simple workflow with finally command
+
+```json
+{
+  "commands" : [ {
+    "@type" : "sleep",
+    "name" : "Sleep without time"
+  } ],
+  "finallyCommands" : [ { 
+    "@type" : "sleep",
+    "name" : "Finally command",
+    "inputs" : [
+      {
+        "name": "sleep.time",
+        "value": 3000
+      }]
+  } ]
+}
+```
+
+Details about implementation:
+* finally commands are run even if there is an exception.
+* finally commands will not affect the status of the entire workflow.
