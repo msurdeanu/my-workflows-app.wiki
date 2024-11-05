@@ -6,44 +6,31 @@ This workflow will perform a GET request to URL: `https://aventurata.ro/wp-json/
 
 ```json
 {
-  "commands": [
-    {
-      "@type": "httpRequest",
-      "name": "Make HTTP request",
-      "inputs": [
-        {
-          "name": "httpRequest.url",
-          "value": "https://aventurata.ro/wp-json/wp/v2"
-        }
-      ],
-      "asserts": [
-        {
-          "name": "Assert request status code",
-          "value": "output.getStatusCode() == org.springframework.http.HttpStatus.OK",
-          "@type": "java"
-        }
-      ],
-      "outputs": [
-        {
-          "name": "requestBody",
-          "value": "output.getBody()",
-          "@type": "java"
-        }
-      ]
-    },
-    {
-      "@type": "print",
-      "name": "Print requestBody",
-      "inputs": [
-        {
-          "name": "print.keys",
-          "value": [
-            "requestBody"
-          ]
-        }
-      ]
-    }
-  ]
+  "commands" : [ {
+    "@type" : "httpRequest",
+    "name" : "Make HTTP request",
+    "inputs" : [ {
+      "name" : "httpRequest.url",
+      "value" : "https://aventurata.ro/wp-json/wp/v2"
+    } ],
+    "asserts" : [ {
+      "name" : "Assert request status code",
+      "value" : "output.getStatusCode() == org.springframework.http.HttpStatus.OK",
+      "@type" : "java"
+    } ],
+    "outputs" : [ {
+      "name" : "requestBody",
+      "value" : "output.getBody()",
+      "@type" : "java"
+    } ]
+  }, {
+    "@type" : "print",
+    "name" : "Print requestBody",
+    "inputs" : [ {
+      "name" : "print.keys",
+      "value" : [ "requestBody" ]
+    } ]
+  } ]
 }
 ```
 
@@ -71,45 +58,26 @@ my-workflows:
 Once this is done and application is restarted, please run the workflow:
 ```json
 {
-  "commands": [
-    {
-      "name": "Parse JSON using JsonPath library",
-      "@type": "java",
-      "inputs": [
-        {
-          "name": "java.scriptLines",
-          "value": [
-            "import com.jayway.jsonpath.JsonPath;",
-            "import org.myworkflows.domain.WorkflowRunCache;",
-            "public class DynamicClass {",
-            "  public Object run(WorkflowRunCache cache) {",
-            "    return JsonPath.parse(\"[{'a':1,'b':2}]\").read(\"$[0]['b']\");",
-            "  }",
-            "}"
-          ]
-        }
-      ],
-      "outputs": [
-        {
-          "name": "test",
-          "value": "output",
-          "@type": "java"
-        }
-      ]
-    },
-    {
-      "@type": "print",
-      "name": "Print test value",
-      "inputs": [
-        {
-          "name": "print.keys",
-          "value": [
-            "test"
-          ]
-        }
-      ]
-    }
-  ]
+  "commands" : [ {
+    "name" : "Parse JSON using JsonPath library",
+    "@type" : "java",
+    "inputs" : [ {
+      "name" : "java.scriptLines",
+      "value" : [ "import com.jayway.jsonpath.JsonPath;", "import org.myworkflows.domain.WorkflowRunCache;", "public class DynamicClass {", "  public Object run(WorkflowRunCache cache) {", "    return JsonPath.parse(\"[{'a':1,'b':2}]\").read(\"$[0]['b']\");", "  }", "}" ]
+    } ],
+    "outputs" : [ {
+      "name" : "test",
+      "value" : "output",
+      "@type" : "java"
+    } ]
+  }, {
+    "@type" : "print",
+    "name" : "Print test value",
+    "inputs" : [ {
+      "name" : "print.keys",
+      "value" : [ "test" ]
+    } ]
+  } ]
 }
 ```
 
