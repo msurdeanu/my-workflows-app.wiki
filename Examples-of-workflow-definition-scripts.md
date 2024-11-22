@@ -86,6 +86,101 @@ Details about implementation:
 * we are playing with `inputs` and `outputs`.
 * as runtime evaluator, we are using Java compiler.
 
+### How to process outputs using JsonPath library?
+
+Using `java` as runtime evaluator:
+```json
+{
+  "commands" : [ {
+    "@type" : "httpRequest",
+    "name" : "Make HTTP request",
+    "inputs" : [ {
+      "name" : "httpRequest.url",
+      "value" : "https://aventurata.ro/wp-json/wp/v2"
+    } ],
+    "asserts" : [ {
+      "name" : "Assert request status code",
+      "value" : "output.getStatusCode() == org.springframework.http.HttpStatus.OK",
+      "@type" : "java"
+    } ],
+    "outputs" : [ {
+      "name" : "namespace",
+      "value" : "com.jayway.jsonpath.JsonPath.parse((String) output.getBody()).read(\"$.namespace\")",
+      "@type" : "java"
+    } ]
+  }, {
+    "@type" : "print",
+    "name" : "Print 'namespace'",
+    "inputs" : [ {
+      "name" : "print.keys",
+      "value" : [ "namespace" ]
+    } ]
+  } ]
+}
+```
+
+Using `spel` as runtime evaluator:
+```json
+{
+  "commands" : [ {
+    "@type" : "httpRequest",
+    "name" : "Make HTTP request",
+    "inputs" : [ {
+      "name" : "httpRequest.url",
+      "value" : "https://aventurata.ro/wp-json/wp/v2"
+    } ],
+    "asserts" : [ {
+      "name" : "Assert request status code",
+      "value" : "#output.getStatusCode() == T(org.springframework.http.HttpStatus).OK",
+      "@type" : "spel"
+    } ],
+    "outputs" : [ {
+      "name" : "namespace",
+      "value" : "T(com.jayway.jsonpath.JsonPath).parse(#output.getBody()).read('$.namespace')",
+      "@type" : "spel"
+    } ]
+  }, {
+    "@type" : "print",
+    "name" : "Print 'namespace'",
+    "inputs" : [ {
+      "name" : "print.keys",
+      "value" : [ "namespace" ]
+    } ]
+  } ]
+}
+```
+
+Using `groovy` as runtime evaluator:
+```json
+{
+  "commands" : [ {
+    "@type" : "httpRequest",
+    "name" : "Make HTTP request",
+    "inputs" : [ {
+      "name" : "httpRequest.url",
+      "value" : "https://aventurata.ro/wp-json/wp/v2"
+    } ],
+    "asserts" : [ {
+      "name" : "Assert request status code",
+      "value" : "output.getStatusCode() == org.springframework.http.HttpStatus.OK",
+      "@type" : "groovy"
+    } ],
+    "outputs" : [ {
+      "name" : "namespace",
+      "value" : "com.jayway.jsonpath.JsonPath.parse(output.getBody()).read('$.namespace')",
+      "@type" : "groovy"
+    } ]
+  }, {
+    "@type" : "print",
+    "name" : "Print 'namespace'",
+    "inputs" : [ {
+      "name" : "print.keys",
+      "value" : [ "namespace" ]
+    } ]
+  } ]
+}
+```
+
 ## Simple loop command with sleep inside
 
 This workflow defines a list of 3 integers = `List.of(1000, 2000, 3000)` and submits this list to a `loop` command which will iterate over each element and will call a `sleep` command which will sleep exactly the time provided (in millis). Workflow total run time will be around 6 seconds.
