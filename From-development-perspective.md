@@ -1,11 +1,11 @@
-### Running the application
+## Running the application
 
 There are two ways to run the application: using `mvn spring-boot:run` or by running the `Application` class directly
 from your IDE.
 
 You can use any IDE of your preference, but I suggest IntelliJ IDEA.
 
-### Application bootstrap phase
+## Application bootstrap phase
 
 During the application bootstrap phase, multiple local caches are filled with information found in a database.
 The data is loaded in the following order:
@@ -21,7 +21,7 @@ The data is loaded in the following order:
    accepted capacity for workflow runs defined in application config.
 7. Last but not least, the app will load all documentation pages available in the local database.
 
-### Structure
+## Structure
 
 Vaadin web applications are full-stack and include both client-side and server-side code in the same project.
 
@@ -45,7 +45,7 @@ Vaadin web applications are full-stack and include both client-side and server-s
 | &nbsp;&nbsp;&nbsp;&nbsp;`ApplicationReadyManager.java`       | Manager class used to register all internal listeners |
 | &nbsp;&nbsp;&nbsp;&nbsp;`EventBroadcaster.java`              | Class responsible for generating async events         |
 
-### How to deploy this application to your Ubuntu server?
+## How to deploy this application to your Ubuntu server?
 
 First, make sure you have **OpenJDK 21** installed on your server.
 It's recommended to use OpenJDK distribution for your JDK.
