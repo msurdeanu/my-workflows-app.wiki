@@ -1,8 +1,8 @@
-This page contains a set of workflow definition scripts that you can use to build your next workflow pipeline.
+This page contains a set of workflow definition samples that you can use to build your next workflow pipeline. :)
 
-## Simple workflow for doing an HTTP request
+## Simple workflow for performing an HTTP request
 
-This workflow will perform a GET request to URL: `https://aventurata.ro/wp-json/wp/v2`, will assert response status code to be 200 OK and will save the output returned by the request into a variable named `requestBody`. This variable will be printed and visible for users.
+This workflow will perform a GET request to URL `https://aventurata.ro/wp-json/wp/v2`, will assert that response status code is 200 OK and will save the output returned by the request into a variable named `requestBody`. This variable will be printed and visible for end users.
 
 ```json
 {
@@ -39,12 +39,12 @@ Details about implementation:
 * we are playing with `inputs`, `asserts` and `outputs`.
 * as runtime evaluator, we are using Java compiler.
 
-## Simple workflow for integrating external library
+## Simple workflow for integrating an external library
 
-This workflow will integrate [JsonPath](https://github.com/json-path/JsonPath) library to extend Java command functionality.
+This workflow will integrate [JsonPath](https://github.com/json-path/JsonPath) library to extend Java functionality.
 The library is loaded as an external JAR when application is starting, during bootstrap phase.
 
-For being able to run this workflow, please load the following external JARs:
+For being able to run this workflow, please load the following external JARs from application config:
 ```yml
 my-workflows:
   config:
@@ -55,7 +55,7 @@ my-workflows:
         - json-path-2.9.0.jar
 ```
 
-Once this is done and application is restarted, please run the workflow:
+Once application config is changed and application is restarted, please run the following workflow:
 ```json
 {
   "commands" : [ {
@@ -84,7 +84,7 @@ Once this is done and application is restarted, please run the workflow:
 Details about implementation:
 * 2 commands are used: `java` + `print`.
 * we are playing with `inputs` and `outputs`.
-* as runtime evaluator, we are using Java compiler.
+* as runtime evaluator, we are still using Java compiler.
 
 ### How to process outputs using JsonPath library?
 
@@ -183,15 +183,15 @@ Using `groovy` as runtime evaluator:
 
 ## Simple loop command with sleep inside
 
-This workflow defines a list of 3 integers = `List.of(1000, 2000, 3000)` and submits this list to a `loop` command which will iterate over each element and will call a `sleep` command which will sleep exactly the time provided (in millis). Workflow total run time will be around 6 seconds.
+This workflow defines a list of 3 integers = `List.of(1000, 2000, 3000)` and submits this list to a `loop` command which will iterate over each element and will call a `sleep` command which will sleep exactly the time provided (in milliseconds). Workflow total run time will be around 6 seconds.
 
-The workflows show an interesting approach when output is present inside the subcommand, since the type of this variable is a Map.
+The workflows show an interesting approach when output is present inside the subcommand, since the type of this variable is a `Map`.
 
 ```json
 {
   "commands" : [ {
     "@type" : "nothing",
-    "name" : "Inject a list with 3 int values",
+    "name" : "Inject a list with 3 integer values",
     "inputs" : [ {
       "name" : "items",
       "value" : [ 1000, 2000, 3000 ]
@@ -234,9 +234,9 @@ The workflows show an interesting approach when output is present inside the sub
 Details about implementation:
 * 4 different commands are used: `nothing` + `loop` (with subcommand `sleep`) + `print`.
 * we are playing with cache access pattern feature to access current loop item from workflow local cache: `$(loop.item)`
-* this time, Groovy is used as runtime evaluator.
+* Groovy is used as runtime evaluator.
 
-## Simple workflow with finally command
+## Simple workflow with `finally` command
 
 ```json
 {
