@@ -193,7 +193,7 @@ commands:
 ```
 
 Details about implementation:
-* 4 different commands are used: `nothing` + `loop` (with subcommand `sleep`) + `print`.
+* 3 different commands are used: `loop` (with subcommand `sleep`) + `print`.
 * we are playing with cache access pattern feature to access current loop item from workflow local cache: `$(loop.item)`
 * Groovy is used as runtime evaluator.
 
