@@ -4,34 +4,28 @@ This page contains a set of workflow definition samples that you can use to buil
 
 This workflow will perform a GET request to URL `https://aventurata.ro/wp-json/wp/v2`, will assert that response status code is 200 OK and will save the output returned by the request into a variable named `requestBody`. This variable will be printed and visible for end users.
 
-```json
-{
-  "commands" : [ {
-    "@type" : "httpRequest",
-    "name" : "Make HTTP request",
-    "inputs" : [ {
-      "name" : "httpRequest.url",
-      "value" : "https://aventurata.ro/wp-json/wp/v2"
-    } ],
-    "asserts" : [ {
-      "name" : "Assert request status code",
-      "value" : "output.getStatusCode() == org.springframework.http.HttpStatus.OK",
-      "@type" : "java"
-    } ],
-    "outputs" : [ {
-      "name" : "requestBody",
-      "value" : "output.getBody()",
-      "@type" : "java"
-    } ]
-  }, {
-    "@type" : "print",
-    "name" : "Print requestBody",
-    "inputs" : [ {
-      "name" : "print.keys",
-      "value" : [ "requestBody" ]
-    } ]
-  } ]
-}
+```yaml
+# Simple HTTP request workflow
+commands:
+- name: Make HTTP request
+  class: httpRequest
+  inputs:
+  - name: httpRequest.url
+    value: https://aventurata.ro/wp-json/wp/v2
+  asserts:
+  - name: Check status code
+    class: java
+    value: output.getStatusCode() == org.springframework.http.HttpStatus.OK
+  outputs:
+  - name: requestBody
+    class: java
+    value: output.getBody()
+- name: Print 'requestBody' variable
+  class: print
+  inputs:
+  - name: print.keys
+    value:
+    - requestBody
 ```
 
 Details about implementation:
