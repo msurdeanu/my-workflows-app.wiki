@@ -108,34 +108,27 @@ commands:
 ```
 
 Using `spel` as runtime evaluator:
-```json
-{
-  "commands" : [ {
-    "@type" : "httpRequest",
-    "name" : "Make HTTP request",
-    "inputs" : [ {
-      "name" : "httpRequest.url",
-      "value" : "https://aventurata.ro/wp-json/wp/v2"
-    } ],
-    "asserts" : [ {
-      "name" : "Assert request status code",
-      "value" : "#output.getStatusCode() == T(org.springframework.http.HttpStatus).OK",
-      "@type" : "spel"
-    } ],
-    "outputs" : [ {
-      "name" : "namespace",
-      "value" : "T(com.jayway.jsonpath.JsonPath).parse(#output.getBody()).read('$.namespace')",
-      "@type" : "spel"
-    } ]
-  }, {
-    "@type" : "print",
-    "name" : "Print 'namespace'",
-    "inputs" : [ {
-      "name" : "print.keys",
-      "value" : [ "namespace" ]
-    } ]
-  } ]
-}
+```yaml
+commands:
+- name: Make HTTP request
+  class: httpRequest
+  inputs:
+  - name: httpRequest.url
+    value: https://aventurata.ro/wp-json/wp/v2
+  asserts:
+  - name: Check status code
+    class: spel
+    value: "#output.getStatusCode() == T(org.springframework.http.HttpStatus).OK"
+  outputs:
+  - name: namespace
+    class: spel
+    value: "T(com.jayway.jsonpath.JsonPath).parse(#output.getBody()).read('$.namespace')"
+- name: Print 'namespace' variable
+  class: print
+  inputs:
+  - name: print.keys
+    value:
+    - namespace
 ```
 
 Using `groovy` as runtime evaluator:
