@@ -50,29 +50,30 @@ my-workflows:
 ```
 
 Once application config is changed and application is restarted, please run the following workflow:
-```json
-{
-  "commands" : [ {
-    "name" : "Parse JSON using JsonPath library",
-    "@type" : "java",
-    "inputs" : [ {
-      "name" : "java.scriptLines",
-      "value" : [ "import com.jayway.jsonpath.JsonPath;", "import org.myworkflows.domain.WorkflowRunCache;", "public class DynamicClass {", "  public Object run(WorkflowRunCache cache) {", "    return JsonPath.parse(\"[{'a':1,'b':2}]\").read(\"$[0]['b']\");", "  }", "}" ]
-    } ],
-    "outputs" : [ {
-      "name" : "test",
-      "value" : "output",
-      "@type" : "java"
-    } ]
-  }, {
-    "@type" : "print",
-    "name" : "Print test value",
-    "inputs" : [ {
-      "name" : "print.keys",
-      "value" : [ "test" ]
-    } ]
-  } ]
-}
+```yaml
+commands:
+- name: Parse JSON using JsonPath library
+  class: java
+  inputs:
+  - name: java.script
+    value: |
+      import com.jayway.jsonpath.JsonPath;
+      import org.myworkflows.domain.WorkflowRunCache;
+      public class DynamicClass {
+        public Object run(WorkflowRunCache cache) {
+          return JsonPath.parse("[{'a':1,'b':2}]").read("$[0]['b']");
+        }
+      }
+  outputs:
+  - name: test
+    class: java
+    value: output
+- name: Print 'test' variable
+  class: print
+  inputs:
+  - name: print.keys
+    value:
+    - test
 ```
 
 Details about implementation:
