@@ -203,6 +203,9 @@ Details about implementation:
 commands:
 - name: Sleep without any time
   class: sleep
+  #inputs:
+  #- name: sleep.time
+  #  value: 0
 finallyCommands:
 - name: This command executes even if there is an exception reported
   class: sleep
