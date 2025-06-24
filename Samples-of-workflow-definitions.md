@@ -84,34 +84,27 @@ Details about implementation:
 ### How to process outputs using JsonPath library?
 
 Using `java` as runtime evaluator:
-```json
-{
-  "commands" : [ {
-    "@type" : "httpRequest",
-    "name" : "Make HTTP request",
-    "inputs" : [ {
-      "name" : "httpRequest.url",
-      "value" : "https://aventurata.ro/wp-json/wp/v2"
-    } ],
-    "asserts" : [ {
-      "name" : "Assert request status code",
-      "value" : "output.getStatusCode() == org.springframework.http.HttpStatus.OK",
-      "@type" : "java"
-    } ],
-    "outputs" : [ {
-      "name" : "namespace",
-      "value" : "com.jayway.jsonpath.JsonPath.parse((String) output.getBody()).read(\"$.namespace\")",
-      "@type" : "java"
-    } ]
-  }, {
-    "@type" : "print",
-    "name" : "Print 'namespace'",
-    "inputs" : [ {
-      "name" : "print.keys",
-      "value" : [ "namespace" ]
-    } ]
-  } ]
-}
+```yaml
+commands:
+- name: Make HTTP request
+  class: httpRequest
+  inputs:
+  - name: httpRequest.url
+    value: https://aventurata.ro/wp-json/wp/v2
+  asserts:
+  - name: Check status code
+    class: java
+    value: output.getStatusCode() == org.springframework.http.HttpStatus.OK
+  outputs:
+  - name: namespace
+    class: java
+    value: "com.jayway.jsonpath.JsonPath.parse((String) output.getBody()).read(\"$.namespace\")"
+- name: Print 'namespace' variable
+  class: print
+  inputs:
+  - name: print.keys
+    value:
+    - namespace
 ```
 
 Using `spel` as runtime evaluator:
