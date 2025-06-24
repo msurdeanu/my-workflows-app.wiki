@@ -199,24 +199,18 @@ Details about implementation:
 
 ## Simple workflow with `finally` command
 
-```json
-{
-  "commands" : [ {
-    "@type" : "sleep",
-    "name" : "Sleep without time"
-  } ],
-  "finallyCommands" : [ { 
-    "@type" : "sleep",
-    "name" : "Finally command",
-    "inputs" : [
-      {
-        "name": "sleep.time",
-        "value": 3000
-      }]
-  } ]
-}
+```yaml
+commands:
+- name: Sleep without any time
+  class: sleep
+finallyCommands:
+- name: This command executes even if there is an exception reported
+  class: sleep
+  inputs:
+  - name: sleep.time
+    value: 3000
 ```
 
 Details about implementation:
 * finally commands are run even if there is an exception.
-* finally commands will not affect the status of the entire workflow.
+* finally commands will not affect the status of the entire workflow. In our case, the workflow will fail because `sleep.time` is undefined for the first command, but it will fail after 3 seconds.
