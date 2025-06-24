@@ -161,48 +161,35 @@ This workflow defines a list of 3 integers = `List.of(1000, 2000, 3000)` and sub
 
 The workflows show an interesting approach when output is present inside the subcommand, since the type of this variable is a `Map`.
 
-```json
-{
-  "commands" : [ {
-    "@type" : "nothing",
-    "name" : "Inject a list with 3 integer values",
-    "inputs" : [ {
-      "name" : "items",
-      "value" : [ 1000, 2000, 3000 ]
-    } ]
-  }, {
-    "@type" : "loop",
-    "name" : "Loop over the items and sleep accordingly",
-    "inputs" : [ {
-      "name" : "loop.items",
-      "value" : [ 1000, 2000, 3000 ]
-    }, {
-      "name" : "loop.backoffPeriod",
-      "value" : 1000
-    } ],
-    "subcommands" : [ {
-      "@type" : "sleep",
-      "name" : "Sleep a while",
-      "inputs" : [ {
-        "name" : "sleep.time",
-        "value" : "$(loop.item)",
-        "@type" : "groovy"
-      } ],
-      "outputs" : [ {
-        "name" : "executionTime",
-        "value" : "output",
-        "@type" : "groovy"
-      } ]
-    } ]
-  }, {
-    "@type" : "print",
-    "name" : "Print executionTime",
-    "inputs" : [ {
-      "name" : "print.keys",
-      "value" : [ "executionTime" ]
-    } ]
-  } ]
-}
+```yaml
+commands:
+- name: Loop over 3 items and sleep accordingly for each of them
+  class: loop
+  inputs:
+  - name: loop.items
+    value:
+    - 1000
+    - 2000
+    - 3000
+  - name: loop.backoffPeriod
+    value: 1000
+  subcommands:
+  - name: Sleep a while
+    class: sleep
+    inputs:
+    - name: sleep.time
+      class: groovy
+      value: $(loop.item)
+    outputs:
+    - name: executionTime
+      class: groovy
+      value: output
+- name: Print 'executionTime' variable
+  class: print
+  inputs:
+  - name: print.keys
+    value:
+    - executionTime
 ```
 
 Details about implementation:
