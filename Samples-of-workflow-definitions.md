@@ -38,15 +38,15 @@ Details about implementation:
 This workflow will integrate [JsonPath](https://github.com/json-path/JsonPath) library to extend Java functionality.
 The library is loaded as an external JAR when application is starting, during bootstrap phase.
 
-For being able to run this workflow, please load the following external JARs from application config:
-```yml
+For being able to run this workflow, please upload the following external JARs to the `libs` folder and set application properties:
+```yaml
 my-workflows:
   config:
-    loader:
-      jars:
-        - accessors-smart-2.5.0.jar
-        - json-smart-2.5.0.jar
-        - json-path-2.9.0.jar
+    library:
+      base-directory: "./libs"
+# accessors-smart-2.5.0.jar
+# json-smart-2.5.0.jar
+# json-path-2.9.0.jar
 ```
 
 Once application config is changed and application is restarted, please run the following workflow:
