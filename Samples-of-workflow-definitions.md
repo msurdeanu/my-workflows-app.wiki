@@ -217,3 +217,31 @@ finallyCommands:
 Details about implementation:
 * finally commands are run even if there is an exception.
 * finally commands will not affect the status of the entire workflow. In our case, the workflow will fail because `sleep.time` is undefined for the first command, but it will fail after 3 seconds.
+
+## Simple workflow with `ifs` condition
+
+```yaml
+commands:
+- name: Generate random number
+  class: nothing # Java command can be also used to generate the random number
+  inputs:
+  - name: random.number
+    class: groovy
+    value: new java.util.Random().nextInt(100)
+- name: Print 'random.number' variable only if we deal with an even number
+  class: print
+  ifs:
+  - name: Check if even number # if the number is odd the command will be skipped
+    class: groovy
+    value: $(random.number) % 2 == 0
+  inputs:
+  - name: print.keys
+    value:
+    - random.number
+```
+
+Details about implementation:
+* 2 different commands are used: `nothing` + `print`.
+* 1st command is responsible for generating a random number between 0 and 99 (included).
+* 2nd command will run only if the number generated at step 1 is even. This second command is responsible for printing the number.
+* Groovy is used as runtime evaluator.
